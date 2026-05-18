@@ -4,16 +4,16 @@
 int main(void) {
     int a, b;
 
-    printf("Ã¹ ¹øÂ° Á¤¼ö ÀÔ·Â: ");
+    printf("Enter first integer number : ");
     scanf("%d", &a);
 
-    printf("µÎ ¹øÂ° Á¤¼ö ÀÔ·Â: ");
+    printf("Enter second integer number: ");
     scanf("%d", &b);
 
-    print_result("µ¡¼À °á°ú", add(a, b));
-    print_result("»¬¼À °á°ú", sub(a, b));
-    print_result("°ö¼À °á°ú", mul(a, b));
-    print_result("³ª´°¼À °á°ú", divide(a, b));
+    print_result("Addition result", add(a, b));
+    print_result("Subtraction result", sub(a, b));
+    print_result("Multiplication result", mul(a, b));
+    print_result("Division result", divide(a, b));
 
     return 0;
 }
