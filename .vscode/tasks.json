@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compose Up",
+      "type": "shell",
+      "command": "docker compose up -d --build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build in Container",
+      "type": "shell",
+      "command": "docker compose exec c-dev make",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run in Container",
+      "type": "shell",
+      "command": "docker compose exec c-dev ./calcapp",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compose Down",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    }
+  ]
+}
+

@@ -1,0 +1,36 @@
+name: C CI Build
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - feature/**
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 패키지 설치
+        run: |
+          sudo apt update
+          sudo apt install -y build-essential make
+
+      - name: 빌드
+        run: make
+
+      - name: 실행 파일 확인
+        run: test -f calcapp
+
+      - name: 프로그램 테스트 실행
+        run: |
+          echo -e "20\n4" | ./calcapp
+
