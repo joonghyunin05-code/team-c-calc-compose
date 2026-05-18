@@ -1,4 +1,4 @@
-name: C CI Build
+name: C Docker Compose CI
 
 on:
   push:
@@ -12,25 +12,55 @@ on:
       - dev
 
 jobs:
-  build:
+  build-test-docker:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 저장소 체크아웃
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: 패키지 설치
+      - name: Install build tools
         run: |
           sudo apt update
           sudo apt install -y build-essential make
 
-      - name: 빌드
+      - name: Build C program with Makefile
         run: make
 
-      - name: 실행 파일 확인
+      - name: Check executable exists
         run: test -f calcapp
 
-      - name: 프로그램 테스트 실행
+      - name: Run normal execution test
         run: |
           echo -e "20\n4" | ./calcapp
 
+      - name: Run divide by zero test
+        run: |
+          echo -e "20\n0" | ./calcapp
+
+      - name: Clean build artifacts
+        run: make clean
+
+      - name: Validate Docker Compose file
+        run: docker compose config
+
+      - name: Build Docker image
+        run: docker build -t calcapp-test .
+
+      - name: Start container with Docker Compose
+        run: docker compose up -d --build
+
+      - name: Build inside Docker Compose container
+        run: docker compose exec -T c-dev make
+
+      - name: Run program inside Docker Compose container
+        run: |
+          echo -e "30\n5" | docker compose exec -T c-dev ./calcapp
+
+      - name: Run divide by zero test inside container
+        run: |
+          echo -e "30\n0" | docker compose exec -T c-dev ./calcapp
+
+      - name: Stop Docker Compose
+        if: always()
+        run: docker compose down
